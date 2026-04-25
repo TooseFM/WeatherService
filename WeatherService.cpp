@@ -1,5 +1,6 @@
 #include "Weather.h"
 #include "XmlService.h"
+#include "JsonService.h"
 #include <windows.h>
 #include <iostream>
 
@@ -17,7 +18,9 @@ int main()
     w1.printWeather();
     
     cout << "\n=== Проверка JsonService ===" << endl;
-    cout << "JsonService недоступен в этой ветке" << endl;
+    JsonService js;
+    Weather w2 = js.getWeather("weather.json");
+    w2.printWeather();
     
     return 0;
 }
