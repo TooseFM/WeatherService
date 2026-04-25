@@ -1,5 +1,7 @@
 #include "Weather.h"
+#include "XmlService.h"
 #include <windows.h>
+#include <iostream>
 
 using namespace std;
 
@@ -7,7 +9,15 @@ int main()
 {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
-    Weather w("Киров", 49.6601, 58.5966, 5.69, "дождь", 4.27, 100);
-    w.printWeather();
+    setlocale(LC_ALL, ".UTF-8");
+    
+    cout << "=== Проверка XmlService ===" << endl;
+    XmlService xs;
+    Weather w1 = xs.getWeather("weather.xml");
+    w1.printWeather();
+    
+    cout << "\n=== Проверка JsonService ===" << endl;
+    cout << "JsonService недоступен в этой ветке" << endl;
+    
     return 0;
 }
