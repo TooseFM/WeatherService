@@ -1,4 +1,5 @@
 #include "Weather.h"
+#include "JsonService.h"
 #include <windows.h>
 
 using namespace std;
@@ -7,7 +8,11 @@ int main()
 {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
-    Weather w("Киров", 49.6601, 58.5966, 5.69, "дождь", 4.27, 100);
+    setlocale(LC_ALL, ".UTF-8");
+    
+    JsonService js;
+    Weather w = js.getWeather("weather.json");
     w.printWeather();
+    
     return 0;
 }
